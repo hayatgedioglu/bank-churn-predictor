@@ -13,11 +13,12 @@ Customer churn means that a customer stops working with the bank. Keeping an exi
 ## Dataset
 
 - **Name:** Churn Modelling
-- **Source:** Kaggle – https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling
+- **Owner / source:** uploaded to Kaggle by user *shrutimechlearn* – https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling
+- **License:** Not specified on Kaggle (shown as "Unknown"). The data is used here only for non-commercial, educational purposes, with full credit to the source.
 - **Size:** 10,000 rows (one row = one customer of a European bank), 14 columns
 - **Target variable:** `Exited` (1 = the customer left the bank, 0 = stayed)
 - **Predictive variables (10):** `CreditScore`, `Geography`, `Gender`, `Age`, `Tenure`, `Balance`, `NumOfProducts`, `HasCrCard`, `IsActiveMember`, `EstimatedSalary`
-- **Removed columns:** `RowNumber`, `CustomerId`, `Surname` (identifiers only)
+- **Removed columns:** `RowNumber`, `CustomerId`, `Surname` (identifiers only). To protect privacy, these columns were removed from the CSV file stored in `data/` as well; all other values are unchanged.
 
 ## App structure
 
@@ -43,12 +44,13 @@ streamlit run app.py
 
 ## References
 
-1. Churn Modelling dataset, Kaggle: https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling
+1. Churn Modelling dataset (shrutimechlearn), Kaggle: https://www.kaggle.com/datasets/shrutimechlearn/churn-modelling
 2. Streamlit documentation: https://docs.streamlit.io
 3. pandas documentation: https://pandas.pydata.org/docs/
 4. seaborn documentation: https://seaborn.pydata.org
 5. scikit-learn documentation – Pipeline, ColumnTransformer, OneHotEncoder, RandomForestClassifier, permutation_importance: https://scikit-learn.org/stable/
-6. Course materials – Programming for Data Science
+6. scikit-learn permutation importance guide: https://scikit-learn.org/stable/modules/permutation_importance.html
+7. Course materials – Programming for Data Science (project instructions, Pipeline example)
 
 ## AI Use Statement
 

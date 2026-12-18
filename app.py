@@ -40,7 +40,9 @@ RANDOM_STATE = 42
 @st.cache_data
 def load_data():
     df = pd.read_csv(DATA_PATH)
-    df = df.drop(columns=ID_COLUMNS)  # ID ve soyad tahmin icin anlamsiz + veri etigi
+    # ID ve soyad tahmin icin anlamsiz + veri etigi. Repodaki CSV'de bu sutunlar zaten
+    # cikarilmis durumda; errors="ignore" sayesinde orijinal Kaggle dosyasiyla da calisir.
+    df = df.drop(columns=ID_COLUMNS, errors="ignore")
     return df
 
 
@@ -57,6 +59,8 @@ def split_data(df):
 # -----------------------------------------------------------------------------
 # 4) Model: Pipeline = on isleme + Random Forest (veri sizintisi yok)
 # -----------------------------------------------------------------------------
+# Kaynak: Pipeline + ColumnTransformer yapisi ders yonergesindeki ornekten ve scikit-learn
+# dokumantasyonundan uyarlandi (https://scikit-learn.org/stable/modules/compose.html)
 def build_pipeline():
     preprocessor = ColumnTransformer([
         # Kategorikler egitim setinde ogrenilir; yeni kategori gelirse hata vermez
@@ -77,6 +81,8 @@ def train_model(X_train, y_train):
     return model
 
 
+# Kaynak: scikit-learn permutation_importance dokumantasyonu
+# (https://scikit-learn.org/stable/modules/permutation_importance.html)
 @st.cache_data
 def permutation_table(X_train, y_train):
     # Egitim setini bir kez daha bol: %75 modeli kurmak, %25 dogrulama (test seti HIC kullanilmaz)
@@ -138,7 +144,8 @@ with tab1:
         f"- **Target variable:** `{TARGET}` (1 = the customer left the bank, 0 = stayed).\n"
         f"- **Predictive variables ({len(FEATURES)}):** " + ", ".join(f"`{c}`" for c in FEATURES) + ".\n"
         "- **Removed columns:** `RowNumber`, `CustomerId` and `Surname` are only identifiers; "
-        "they carry no meaningful information for prediction and removing them also protects privacy."
+        "they carry no meaningful information for prediction. To protect privacy, they were also "
+        "removed from the CSV file stored in this project's repository."
     )
 
     st.subheader("Data preview")
